@@ -99,6 +99,9 @@ where
     TraitClause0: (T: Sized),
 = <opaque>
 
+// Full name: test_crate::main::{promoted_const}
+pub const {promoted_const}: [u8; 5usize] = [104u8, 101u8, 108u8, 108u8, 111u8]
+
 // Full name: test_crate::main
 fn main()
 {
@@ -112,13 +115,11 @@ fn main()
     let mut _5: &'3 [u8]; // anonymous local
     let mut _6: &'5 [u8; 5usize]; // anonymous local
     let _7: &'6 [u8; 5usize]; // anonymous local
-    let mut _8: [u8; 5usize]; // anonymous local
 
     storage_live(_0)
     storage_live(buf)
     buf = new<u8>[{built_in impl Sized for u8}]()
-    ↳⚡ storage_dead(_8)
-        unwind_continue
+    ↳⚡ unwind_continue
     fake_read(buf)
     storage_live(_2)
     storage_live(_3)
@@ -127,39 +128,30 @@ fn main()
     storage_live(_5)
     storage_live(_6)
     storage_live(_7)
-    storage_live(_8)
-    _8 = [const 104u8, const 101u8, const 108u8, const 108u8, const 111u8]
-    _7 = &_8
+    _7 = &{promoted_const}
     _6 = &(*_7)
     _5 = as_slice<'_, u8, 5usize>[{built_in impl Sized for u8}](move _6)
     ↳⚡ undefined_behavior
     storage_dead(_6)
     _3 = impl_Write_for_Vec_u8::write_all<'15, '16, Global>[{built_in impl Sized for Global}](move _4, move _5)
     ↳⚡ conditional_drop[impl_Destruct_for_Vec::drop_glue<'17, u8, Global>[{built_in impl Sized for u8}, {built_in impl Sized for Global}]] buf
-        ↳⚡ storage_dead(_8)
-            unwind_terminate(in_cleanup)
-        storage_dead(_8)
+        ↳⚡ unwind_terminate(in_cleanup)
         unwind_continue
     storage_dead(_5)
     storage_dead(_4)
     _2 = unwrap<(), Error>[{built_in impl Sized for ()}, {built_in impl Sized for Error}, impl_Debug_for_Error](move _3)
     ↳⚡ conditional_drop[impl_Destruct_for_Result::drop_glue<'18, (), Error>[{built_in impl Sized for ()}, {built_in impl Sized for Error}]] _3
-        ↳⚡ storage_dead(_8)
-            unwind_terminate(in_cleanup)
+        ↳⚡ unwind_terminate(in_cleanup)
         conditional_drop[impl_Destruct_for_Vec::drop_glue<'17, u8, Global>[{built_in impl Sized for u8}, {built_in impl Sized for Global}]] buf
-        ↳⚡ storage_dead(_8)
-            unwind_terminate(in_cleanup)
-        storage_dead(_8)
+        ↳⚡ unwind_terminate(in_cleanup)
         unwind_continue
     storage_dead(_3)
     storage_dead(_7)
     storage_dead(_2)
     _0 = ()
     conditional_drop[impl_Destruct_for_Vec::drop_glue<'19, u8, Global>[{built_in impl Sized for u8}, {built_in impl Sized for Global}]] buf
-    ↳⚡ storage_dead(_8)
-        unwind_continue
+    ↳⚡ unwind_continue
     storage_dead(buf)
-    storage_dead(_8)
     return
 }
 

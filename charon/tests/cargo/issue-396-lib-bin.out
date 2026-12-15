@@ -110,6 +110,9 @@ struct (_,)<A> {
     _0: A,
 }
 
+// Full name: issue_396_lib_bin::main::{promoted_const}
+pub const {promoted_const}: [u8; 4usize] = [192u8, 1u8, 10u8, 0u8]
+
 // Full name: issue_396_lib_bin::main
 fn main()
 {
@@ -126,7 +129,6 @@ fn main()
     let _10: &'25 [u8; 4usize]; // anonymous local
     let mut _11: &'31 [Argument<'32>; 1usize]; // anonymous local
     let _12: &'36 [Argument<'37>; 1usize]; // anonymous local
-    let mut _13: [u8; 4usize]; // anonymous local
 
     storage_live(_0)
     storage_live(_1)
@@ -152,9 +154,7 @@ fn main()
     fake_read(args_6)
     storage_live(_9)
     storage_live(_10)
-    storage_live(_13)
-    _13 = [const 192u8, const 1u8, const 10u8, const 0u8]
-    _10 = &_13
+    _10 = &{promoted_const}
     _9 = &(*_10)
     storage_live(_11)
     storage_live(_12)

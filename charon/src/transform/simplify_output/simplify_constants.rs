@@ -137,6 +137,20 @@ fn transform_constant_expr(
                     let global_ref = new_promoted_global(ctx, bval.clone(), meta.clone());
                     Place::new_global(global_ref, bval.ty().clone())
                 }
+                // The backing array of a byte string is sized, but a borrow of it can
+                // escape the function just like a borrow of a string literal. Materializing
+                // it in a temporary would leave a dangling reference at StorageDead.
+                // Only closed values can be lifted into a non-generic global.
+                GlobalPlaceKind::Value(bval)
+                    if matches!(
+                        bval.kind(),
+                        ConstantExprKind::Array(_) | ConstantExprKind::Repeat { .. }
+                    ) && bval.type_info().is_closed() =>
+                {
+                    let global_ref =
+                        new_promoted_global(ctx, bval.clone(), ConstantExpr::mk_unit());
+                    Place::new_global(global_ref, bval.ty().clone())
+                }
                 GlobalPlaceKind::Value(bval) => {
                     // Recurse on the borrowed value
                     let bval = transform_constant_expr(ctx, bval.clone());

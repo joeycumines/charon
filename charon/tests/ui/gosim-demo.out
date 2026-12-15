@@ -66,6 +66,8 @@ struct (_,)<A> {
     _0: A,
 }
 
+pub const test_crate::debug_slice::{promoted_const}: [u8; 7usize] = [2u8, 45u8, 32u8, 192u8, 1u8, 10u8, 0u8]
+
 // Full name: test_crate::debug_slice
 fn debug_slice<'_0, T>(slice: &'_0 [T])
 where
@@ -93,7 +95,6 @@ where
     let _17: &'58 [u8; 7usize]; // anonymous local
     let mut _18: &'64 [Argument<'65>; 1usize]; // anonymous local
     let _19: &'69 [Argument<'70>; 1usize]; // anonymous local
-    let mut _20: [u8; 7usize]; // anonymous local
 
     storage_live(_0)
     set T: '4
@@ -102,7 +103,6 @@ where
     _3 = copy slice
     _2 = into_iter<'78, T>[TraitClause0](move _3)
     ↳⚡ storage_dead(slice)
-        storage_dead(_20)
         unwind_continue
     storage_dead(_3)
     storage_live(iter)
@@ -115,7 +115,6 @@ where
         _6 = &two-phase-mut (*_7)
         _5 = next<'83, '87, T>[TraitClause0](move _6)
         ↳⚡ storage_dead(slice)
-            storage_dead(_20)
             unwind_continue
         storage_dead(_6)
         match _5 {
@@ -141,7 +140,6 @@ where
         _15 = &(*args_11._0)
         _14 = new_debug<'3, '134, &'4 T>[{built_in impl Sized for &'4 T}, impl_Debug_for_ref<'2, T>[TraitClause1]](move _15)
         ↳⚡ storage_dead(slice)
-            storage_dead(_20)
             unwind_continue
         storage_dead(_15)
         args_13 = [move _14]
@@ -149,9 +147,7 @@ where
         fake_read(args_13)
         storage_live(_16)
         storage_live(_17)
-        storage_live(_20)
-        _20 = [const 2u8, const 45u8, const 32u8, const 192u8, const 1u8, const 10u8, const 0u8]
-        _17 = &_20
+        _17 = &test_crate::debug_slice::{promoted_const}
         _16 = &(*_17)
         storage_live(_18)
         storage_live(_19)
@@ -159,7 +155,6 @@ where
         _18 = &(*_19)
         _10 = new<'5, 7usize, 1usize>(move _16, move _18)
         ↳⚡ storage_dead(slice)
-            storage_dead(_20)
             unwind_continue
         storage_dead(_19)
         storage_dead(_18)
@@ -167,7 +162,6 @@ where
         storage_dead(_16)
         _9 = _eprint<'147>(move _10)
         ↳⚡ storage_dead(slice)
-            storage_dead(_20)
             unwind_continue
         storage_dead(_10)
         storage_dead(args_13)
@@ -184,7 +178,6 @@ where
     storage_dead(iter)
     storage_dead(_2)
     storage_dead(slice)
-    storage_dead(_20)
     return
 }
 

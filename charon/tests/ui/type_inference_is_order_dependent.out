@@ -82,6 +82,9 @@ trait Join<Self, U>
     non-dyn-compatible
 }
 
+// Full name: test_crate::{impl Join<U> for T}::test::{promoted_const}
+pub const {promoted_const}: [u8; 4usize] = [192u8, 1u8, 10u8, 0u8]
+
 // Full name: test_crate::{impl Join<U> for T}::test
 fn test<T, U>()
 where
@@ -105,7 +108,6 @@ where
     let _10: &'25 [u8; 4usize]; // anonymous local
     let mut _11: &'31 [Argument<'32>; 1usize]; // anonymous local
     let _12: &'36 [Argument<'37>; 1usize]; // anonymous local
-    let mut _13: [u8; 4usize]; // anonymous local
 
     storage_live(_0)
     storage_live(_1)
@@ -114,8 +116,7 @@ where
     storage_live(_4)
     storage_live(_5)
     _5 = TraitClause4::default()
-    ↳⚡ storage_dead(_13)
-        unwind_continue
+    ↳⚡ unwind_continue
     _4 = &_5
     args_3 = (move _4,)
     storage_dead(_4)
@@ -126,9 +127,7 @@ where
     _8 = &(*args_3._0)
     _7 = new_debug<'1, '50, U>[TraitClause1, TraitClause5](move _8)
     ↳⚡ conditional_drop[{built_in impl Destruct for U}::drop_glue<'51>] _5
-        ↳⚡ storage_dead(_13)
-            unwind_terminate(in_cleanup)
-        storage_dead(_13)
+        ↳⚡ unwind_terminate(in_cleanup)
         unwind_continue
     storage_dead(_8)
     args_6 = [move _7]
@@ -136,9 +135,7 @@ where
     fake_read(args_6)
     storage_live(_9)
     storage_live(_10)
-    storage_live(_13)
-    _13 = [const 192u8, const 1u8, const 10u8, const 0u8]
-    _10 = &_13
+    _10 = &{promoted_const}
     _9 = &(*_10)
     storage_live(_11)
     storage_live(_12)
@@ -146,9 +143,7 @@ where
     _11 = &(*_12)
     _2 = new<'2, 4usize, 1usize>(move _9, move _11)
     ↳⚡ conditional_drop[{built_in impl Destruct for U}::drop_glue<'51>] _5
-        ↳⚡ storage_dead(_13)
-            unwind_terminate(in_cleanup)
-        storage_dead(_13)
+        ↳⚡ unwind_terminate(in_cleanup)
         unwind_continue
     storage_dead(_12)
     storage_dead(_11)
@@ -156,20 +151,16 @@ where
     storage_dead(_9)
     _1 = _print<'64>(move _2)
     ↳⚡ conditional_drop[{built_in impl Destruct for U}::drop_glue<'51>] _5
-        ↳⚡ storage_dead(_13)
-            unwind_terminate(in_cleanup)
-        storage_dead(_13)
+        ↳⚡ unwind_terminate(in_cleanup)
         unwind_continue
     storage_dead(_2)
     storage_dead(args_6)
     conditional_drop[{built_in impl Destruct for U}::drop_glue<'65>] _5
-    ↳⚡ storage_dead(_13)
-        unwind_continue
+    ↳⚡ unwind_continue
     storage_dead(_5)
     storage_dead(args_3)
     storage_dead(_1)
     _0 = ()
-    storage_dead(_13)
     return
 }
 
