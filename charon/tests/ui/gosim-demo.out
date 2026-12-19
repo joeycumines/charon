@@ -66,7 +66,8 @@ struct (_,)<A> {
     _0: A,
 }
 
-pub const test_crate::debug_slice::{promoted_const}: [u8; 7usize] = [2u8, 45u8, 32u8, 192u8, 1u8, 10u8, 0u8]
+// Full name: test_crate::debug_slice::{promoted_const}
+pub const {promoted_const}: [u8; 7usize] = [2u8, 45u8, 32u8, 192u8, 1u8, 10u8, 0u8]
 
 // Full name: test_crate::debug_slice
 fn debug_slice<'_0, T>(slice: &'_0 [T])
@@ -147,7 +148,7 @@ where
         fake_read(args_13)
         storage_live(_16)
         storage_live(_17)
-        _17 = &test_crate::debug_slice::{promoted_const}
+        _17 = &{promoted_const}
         _16 = &(*_17)
         storage_live(_18)
         storage_live(_19)
